@@ -1,0 +1,18 @@
+{
+  "name": "frisor-miramar-api",
+  "version": "1.0.0",
+  "description": "Frisör Miramar — Premium salon booking API",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

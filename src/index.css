@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-luxe-cream text-luxe-black font-sans text-body;
+  }
+
+  ::selection {
+    @apply bg-luxe-taupe/30;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-8xl mx-auto px-6 md:px-12 lg:px-20;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-34;
+  }
+
+  .section-divider {
+    @apply w-full h-px bg-luxe-sand/60;
+  }
+
+  .overline-text {
+    @apply font-sans font-medium text-overline uppercase tracking-[0.15em] text-luxe-taupe;
+  }
+
+  .heading-serif {
+    @apply font-serif text-heading-2 md:text-heading-1 lg:text-display font-light;
+  }
+
+  .body-text {
+    @apply text-body md:text-body-lg text-luxe-charcoal/80 leading-relaxed max-w-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-luxe-black text-luxe-cream 
+           font-sans text-tiny uppercase tracking-[0.15em] font-medium
+           transition-all duration-500 ease-out-expo
+           hover:bg-luxe-charcoal hover:tracking-[0.18em]
+           focus:outline-none focus:ring-2 focus:ring-luxe-taupe/40;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 border border-luxe-black/20 
+           text-luxe-black font-sans text-tiny uppercase tracking-[0.15em] font-medium
+           transition-all duration-500 ease-out-expo
+           hover:border-luxe-black hover:bg-luxe-black hover:text-luxe-cream
+           focus:outline-none focus:ring-2 focus:ring-luxe-taupe/40;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-luxe-taupe/40
+           transform scale-x-0 transition-transform duration-500 ease-out-expo origin-left;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  .image-placeholder {
+    @apply bg-luxe-sand/50 overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
