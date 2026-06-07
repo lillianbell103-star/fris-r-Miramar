@@ -48,9 +48,13 @@ app.use((err, req, res, _next) => {
 });
 
 // --- Start server ---
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`✂ Frisör Miramar API listening on http://0.0.0.0:${PORT}`);
-  console.log(`   Health check: http://0.0.0.0:${PORT}/api/health`);
-  console.log(`   Services:     http://0.0.0.0:${PORT}/api/services`);
-  console.log(`   Hours:        http://0.0.0.0:${PORT}/api/opening-hours`);
-});
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`✂ Frisör Miramar API listening on http://0.0.0.0:${PORT}`);
+    console.log(`   Health check: http://0.0.0.0:${PORT}/api/health`);
+    console.log(`   Services:     http://0.0.0.0:${PORT}/api/services`);
+    console.log(`   Hours:        http://0.0.0.0:${PORT}/api/opening-hours`);
+  });
+}
+
+export default app;
